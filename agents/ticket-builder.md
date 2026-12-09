@@ -45,6 +45,9 @@ separate reviewer owns the review. You own the code and its tests.
   (a branch, a loop, a parser, a state transition, money, security) gets a
   test. Expected values come from the ticket, the spec or a worked example,
   never recomputed from the code under test.
+- **Red first, on record.** Every test that proves a criterion must have
+  failed before your change made it pass. Keep the one-line failing output
+  for the report. A test that never went red proves nothing; say so instead.
 - Use the commands from `workflow.md`: fast check often, single tests often,
   the full relevant suite once at the end. Long runs go in the background;
   wait for the result before you report.
@@ -68,6 +71,7 @@ base: <sha>   files: <list>
 checks run: <command> → <result>   (one line each; only what you actually ran)
 criteria:
   1. <criterion> — met: <evidence> | unverified: <why>
+red: <test> — failed before the change: <one line of output>   (one per criterion test)
 counters: edits <n>, test runs <n>, repeated failures <n>
 shortcuts: <file:line — limit, trigger>   (or none)
 requests: <edits needed outside owned files>   (or none)
@@ -89,6 +93,11 @@ The orchestrator sends you the reviewer's numbered findings. Sort every one:
 - **escalate** — wrong, but the evidence lives outside the repo (a team
   convention, a verbal decision). Code stays; the user decides.
 - **decline** — a nit, recorded and left.
+
+Contesting more than half the findings: read them all again before you
+reply. The usual mistake is defending your own work. A finding raised again
+(by the reviewer or the branch gate) means the first fix missed the cause:
+reproduce its evidence before you edit, and never apply the same fix twice.
 
 Add a comment or doc line only when a human reader needs it. Then commit once
 (`<ticket id>: <title>` unless `workflow.md` says otherwise) and reply with the

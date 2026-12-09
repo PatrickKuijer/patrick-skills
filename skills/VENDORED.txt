@@ -1,0 +1,14 @@
+# Skills copied verbatim from another repo. Do not edit them here: change the
+# skills that call them, or re-copy from upstream and move the pin.
+# Format: <folder>  <upstream path>  <commit>  <license>
+tdd              mattpocock/skills skills/engineering/tdd              1fffdf0  MIT (LICENSES/mattpocock-skills-MIT.txt)
+grilling         mattpocock/skills skills/productivity/grilling        1fffdf0  MIT
+triage           mattpocock/skills skills/engineering/triage           1fffdf0  MIT
+domain-modeling  mattpocock/skills skills/engineering/domain-modeling  1fffdf0  MIT
+codebase-design  mattpocock/skills skills/engineering/codebase-design  1fffdf0  MIT
+#
+# Why each is here: tdd (ticket-builder, implement), grilling (decide),
+# triage (repo-setup names it), domain-modeling and codebase-design (called by
+# triage and tdd through the Skill tool).
+# triage reads its label mapping from docs/agents/issue-tracker.md; repo-setup
+# writes that file, so /setup-matt-pocock-skills is not needed.

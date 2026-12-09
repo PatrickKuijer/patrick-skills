@@ -1,0 +1,32 @@
+# Routing prompts: a message, the one skill that should load for it (or none),
+# and optionally the look-alike it must NOT go to. scripts/check-routing.ps1
+# shows a model only the names and descriptions of the model-invocable skills
+# and checks its pick. User-only skills (disable-model-invocation: implement,
+# multi-implement, to-spec, to-tickets, triage) are not in the list it sees.
+# Format: <prompt>|<expected skill or none>|<near-miss or empty>
+# After tuning descriptions on these, add new prompts before trusting a pass:
+# a set the descriptions were tuned on says little about new messages.
+had the meeting, here are my notes, write up the recap for the team|team-comms|decide
+had the meeting, record what we decided on #12|decide|team-comms
+prep my meeting with IT tomorrow about the VM rights|team-comms|hitl-runbook
+lets work #31, it's the decision ticket about the alarm numbering|decide|grilling
+grill me on this plan before I write the spec|grilling|decide
+which rights do I need to deploy the pipeline, I'll ask IT|hitl-runbook|team-comms
+I ran it, done, try again|hitl-runbook|
+what's next on this repo|backlog|handoff
+can we close #44?|backlog|code-review
+can I clear?|handoff|backlog
+continue from where we left off yesterday|handoff|backlog
+review this branch since main|code-review|spec-check
+sanity-check this spec before I cut tickets|spec-check|code-review
+the conveyor FB sometimes skips step 40, debug this|diagnosing-bugs|tdd
+the API got slow since the last deploy|diagnosing-bugs|
+let's build the parser test-first, red green|tdd|diagnosing-bugs
+what should we call the thing that holds a batch? add it to the glossary|domain-modeling|decide
+record an ADR for using MQTT over OPC UA|domain-modeling|decide
+this module's interface is too shallow, where should the seam go?|codebase-design|tdd
+set this repo up for agents, which tracker do we use|repo-setup|
+draft a mail to Jan asking for the Graph permission|team-comms|hitl-runbook
+rename all the .jpeg files in this folder to .jpg|none|
+what does git rebase --onto do?|none|
+fix the typo in README line 12|none|

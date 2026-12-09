@@ -1,6 +1,6 @@
 ---
 name: decide
-description: "Take a decision ticket from open question to recorded decision: load what is already decided, grill only the gaps, then write the ADR / glossary / spec changes, comment, close and commit only those files. Use for 'lets work #N' on a decision or design ticket, 'grill the gaps', 'record the decision', 'had the meeting, record what we decided', or a devil's-advocate comparison."
+description: "Take a decision ticket from open question to recorded decision: load what is already decided, grill only the gaps, then write the ADR / glossary / spec changes, comment, close and commit only those files. Use for 'lets work #N' on a decision or design ticket, 'grill the gaps', 'record the decision', 'record what we decided in the meeting', or a devil's-advocate comparison. A meeting recap or notes for others is team-comms."
 argument-hint: "<ticket id> | record <decision text> | advocate <alternative>"
 ---
 

@@ -75,6 +75,7 @@ goal: <the spec's headline goal, one line>
 base: <branch> @ <sha>   landing: <policy from workflow.md>   floor: <usage floor or none>
 | ticket | wave | state | worktree/branch | builder id | review | landed sha | follow-up |
 needs-you: <open items>
+decisions: <ticket> | <choice> | <why> | measured. / inferred. / guess. <evidence>
 ```
 
 States: queued, building, reviewing, fixing, landed, landed-with-issue,
@@ -100,7 +101,9 @@ Each ticket is worked by a **pair**: a `ticket-builder` and a
 3. Send the numbered findings to the **same builder** with `SendMessage`. Its
    build context is intact, so the fix is cheap. It sorts each finding into
    fix / contest / escalate / decline (rules in its agent file), commits once
-   and replies with the sort per number.
+   and replies with the sort per number. Append the findings and the sort to
+   `.local/reviews/<run branch>.md`: the branch gate reads that ledger, so a
+   "fixed" finding that is still there gets reopened there.
 
 Do not spawn a fresh agent to act on findings — it has to re-derive the whole
 ticket to change a line. The builder does not run `/code-review`; the
@@ -110,6 +113,11 @@ go to step 5 as a follow-up issue, not another round.
 Builder outcomes:
 - `blocked` with a design question → ask the user (batch with other
   questions), then continue the same builder.
+- **User away** (AFK run, no answer by the next wave): a reversible choice
+  → take the cheapest reversible reading, add a `decisions:` row marked
+  `guess.`, continue the builder. Irreversible, safety-relevant, or against a
+  rule in `CLAUDE.md` / `workflow.md` → keep the ticket `blocked`, take the
+  stricter reading, run the other waves. Never weaken a rule to keep going.
 - `dropped` → record the evidence; no review, no follow-up.
 - Builder died mid-run → dispatch once more with: "inspect the worktree, git
   log and ticket state first; do not repeat completed external actions."
@@ -147,6 +155,9 @@ During the run:
 
 ## 6. Report
 
+- First line `Look first:` — tickets landed not reviewed, landed-with-issue,
+  criteria unproven on the target env, escalations, `guess.` decisions; or
+  `Look first: nothing`. Bad news before good news.
 - One line per ticket: landed / landed-with-issue (issue id) / blocked
   (reason) / dropped (evidence).
 - Every escalated finding: it needs the user's knowledge, not only approval.

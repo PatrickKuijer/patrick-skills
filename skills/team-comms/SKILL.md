@@ -1,6 +1,6 @@
 ---
 name: team-comms
-description: "Write things for other people: meeting prep, meeting recap, mail drafts, team notes, a questionnaire for a colleague or their agent, management updates and decks. Applies the language rule (chat English, team artefacts per repo, default Dutch with English industry terms), the audience's vocabulary and a no-noise rule. Use for 'prep my meeting', 'had the meeting', 'draft a mail to X', 'maak het netjes', 'questions for X', 'status update for management'."
+description: "Write things for other people: meeting prep, meeting recap, mail drafts, team notes, a questionnaire for a colleague or their agent, management updates and decks. Applies the language rule (chat English, team artefacts per repo, default Dutch with English industry terms), the audience's vocabulary and a no-noise rule. Use for 'prep my meeting', 'recap the meeting', 'here are my meeting notes', 'draft a mail to X', 'maak het netjes', 'questions for X', 'status update for management'. Recording a decision from a meeting is the decide skill."
 argument-hint: "prep | recap | mail | note | questionnaire | update  <topic>"
 ---
 

@@ -1,0 +1,10 @@
+# Skills and commands the skills here name that live outside this repo.
+# scripts/check-skills.ps1 fails on a named skill that is neither a folder in
+# skills/, an agent in agents/, nor a line here. Format: <name>  <where it comes from>
+glossary                PLC skill set (t_agentic_software_engineering), installed in ~/.claude/skills
+framework-conventions   PLC skill set (t_agentic_software_engineering), installed in ~/.claude/skills
+review-function-block   PLC skill set (t_agentic_software_engineering), installed in ~/.claude/skills
+pptx                    Anthropic built-in document skill
+clear                   Claude Code built-in command
+compact                 Claude Code built-in command
+setup-matt-pocock-skills  named only by vendored triage; repo-setup writes the docs/agents/issue-tracker.md it would

@@ -27,6 +27,9 @@ write `incomplete check: <what>` and stop.
    change, and has a settled direction. Name the ticket that fails which fact.
 4. **Pass/fail criteria.** Each acceptance criterion can be checked by a
    command, a test or an observation. Adjectives ("robust", "clean") are findings.
+   A module with logic and no property that could be false for its
+   interlocks or its end states is a Major; so is a property nobody could
+   break ("handles errors correctly").
 5. **Grounded in the code.** Every existing file, function, FB, tag or endpoint
    the spec names: check it exists and behaves as described. Contradicting the
    code is a Blocker. Files marked as new are not findings.

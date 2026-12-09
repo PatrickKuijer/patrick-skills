@@ -20,7 +20,10 @@ disable-model-invocation: true
 - Each ticket cuts a narrow but complete path through every layer it needs
   (schema, API, UI, PLC logic, tests): vertical, never one layer alone.
 - Each is demoable or verifiable on its own and fits one fresh context window.
-- Prefactoring comes first, as its own ticket.
+- Prefactoring comes first, as its own ticket. The first tracer bullet after
+  it answers the spec's **Riskiest unknown**.
+- Each spec **Property** becomes an acceptance criterion on the ticket that
+  builds it, proven by a test that is shown to fail on a planted defect.
 - Spec `Size: prototype` → few, coarse tickets; say how many you would cut
   for a product build instead.
 

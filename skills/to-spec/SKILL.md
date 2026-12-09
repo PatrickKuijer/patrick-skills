@@ -29,7 +29,12 @@ you cannot fill goes under **Open decisions** with an owner.
 ```markdown
 ## Goal
 One sentence: the outcome that makes this spec worth doing. Builders and
-reviewers measure every ticket against it.
+reviewers measure every ticket against it. A word in it that could mean two
+things gets two examples that count and two that do not.
+
+## Riskiest unknown
+One sentence: what, if false, makes this not worth finishing. Then the two or
+three questions the first ticket answers, and what changes if one is "no".
 
 ## Problem
 From the user's perspective.
@@ -49,6 +54,16 @@ IO tag, endpoint, table) when a decision is about them; leave out file paths
 and line numbers, they go stale. A prototype snippet that encodes a decision
 better than prose (state table, schema, type) goes inline, trimmed, marked
 as from the prototype.
+
+## Properties
+For each module with logic (FB step chain, state machine, protocol, money or
+unit maths), one line each that could be false, in the code's own names:
+state (what can exist), transitions (how it changes), preconditions (when a
+step may run, and whether a refusal raises an alarm or leaves the state
+unchanged), postconditions (what holds after, per output changed),
+invariants (interlocks, limits: what always holds), liveness (what must
+eventually happen, e.g. "every sequence reaches Done or Fault", and what that
+assumes). `none: <reason>` for a spec with no logic.
 
 ## Testing
 The seams from step 2, what a good test checks here (external behaviour,

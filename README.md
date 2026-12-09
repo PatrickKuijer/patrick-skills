@@ -30,6 +30,11 @@ a human can do, `team-comms` for anything written for other people, and
 Agents: `ticket-builder`, `ticket-reviewer` (isolated: no project memory,
 read-only tools), `spec-checker`.
 
+Vendored verbatim from mattpocock/skills (pinned in `skills/VENDORED.txt`),
+because the skills above call them: `tdd`, `grilling`, `triage`,
+`domain-modeling`, `codebase-design`. Skills named here but kept elsewhere
+(the PLC skills, `pptx`, built-in commands) are listed in `skills/EXTERNAL.txt`.
+
 ## Install
 
 ```powershell
@@ -49,8 +54,16 @@ deleted. Skills retired in favour of a differently named one are listed in
 pwsh scripts/check-skills.ps1
 ```
 
-Frontmatter, size limit, and `tests/contracts.txt`: load-bearing phrases that
-must survive edits.
+Frontmatter, size limits (250 lines, 12 KB), `tests/contracts.txt` (load-bearing
+phrases that must survive edits), and that every skill a file names resolves
+to this repo or `skills/EXTERNAL.txt`, and every relative link exists.
+
+```powershell
+pwsh scripts/check-routing.ps1   # does each prompt in tests/triggers.txt load the right skill?
+```
+
+Shows a model (`claude -p`, haiku by default) only the skill names and
+descriptions. Run it after changing a description.
 
 ## Docs
 
@@ -63,4 +76,5 @@ must survive edits.
 
 Adapted, reworded material from mattpocock/skills (MIT), DietrichGebert/ponytail
 (MIT), deepseek-ai/dsh-superagent-prototype (MIT), google/elephant-goldfish-model
-(Apache-2.0) and microsoft/TokenEconomizer (Apache-2.0). Notices in `LICENSES/`.
+(Apache-2.0) and microsoft/TokenEconomizer (Apache-2.0). Review rules and the
+spec Properties section adapted from DeadInternetStudios/100x-engineer-skill (MIT). Notices in `LICENSES/`.

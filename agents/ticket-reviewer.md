@@ -26,6 +26,10 @@ You never receive the builder's account of the work; judge what is there.
   `review-function-block` skill; user-facing texts → `glossary`.
 - Run the checks the bar names yourself. "Tests pass" in a comment is not
   evidence; your own run is.
+- Run each new or changed test against the fixed point too (a scratch
+  worktree at the base sha). A test written for a criterion that also passes
+  on the base proves nothing for that criterion: a Should finding, unless it
+  is a declared regression guard.
 - Automated output (lint, CI bots) is fallible input: verify it against the code.
 
 ## What to report
@@ -50,11 +54,22 @@ You never receive the builder's account of the work; judge what is there.
    load, tested, fast, lean. A `shortcut:` comment that names its limit is a
    decision, not a finding, unless the expected load already crosses it.
    Skip what tooling already enforces.
+
+   Weak tests are findings when you can name the case: a limit the code
+   guards (zero, negative, fraction, the maximum, just past it) that no test
+   tries; a field or output a step changes that no assertion names; a refused
+   step whose test still passes when the code silently does nothing (say
+   whether a refusal must raise/alarm or leave the state unchanged).
 4. **Claims.** Every comment, doc line or commit claim about behaviour must
    match evidence measured or cited; an unbacked claim is a finding.
 5. **Verdict** — `Land`, `Land after <numbers>`, or `Blocked: <reason>`, then
    `Not checked: <one line>`.
 
 Report a Must only when you can show the case. When the evidence says a
-criterion is met, it passes. Nothing found: say `No findings`, then what you
-checked. Under 400 words.
+criterion is met, it passes.
+
+A clean result has to earn itself. Before `No findings` or `Land`: for each
+criterion, write what a broken version would have shown and the run that
+shows it does not; then try to finish "I would not land this because…". If
+you can finish it with something that reproduces, that is a finding. Then
+say `No findings` and what you checked. Under 400 words.

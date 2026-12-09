@@ -28,3 +28,14 @@ agents/ticket-reviewer.md|No case, no finding
 agents/ticket-reviewer.md|Not checked
 agents/spec-checker.md|omitClaudeMd: true
 agents/spec-checker.md|Paraphrase first
+agents/ticket-reviewer.md|proves nothing for that criterion
+agents/ticket-reviewer.md|A clean result has to earn itself
+agents/ticket-builder.md|Red first, on record
+agents/ticket-builder.md|never apply the same fix twice
+agents/spec-checker.md|no property that could be false
+skills/multi-implement/SKILL.md|Look first
+skills/multi-implement/SKILL.md|Never weaken a rule
+skills/multi-implement/SKILL.md|.local/reviews/<run branch>.md
+skills/to-spec/SKILL.md|## Riskiest unknown
+skills/to-spec/SKILL.md|## Properties
+skills/to-tickets/SKILL.md|Riskiest unknown
